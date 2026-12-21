@@ -1,1 +1,242 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Salvia — Tareas y rutinas</title>
+  <link rel="icon" type="image/png" href="icono-salvia.png">
+  <style>
+    :root {
+      --bg-canvas: #F6F5F1;
+      --bg-surface: #ECEAE4;
+      --text-primary: #242625;
+      --text-secondary: #666B68;
+      --divider: #DFDDD6;
+      --accent: #4A7C6A;
+      --accent-soft: #E1EBE7;
+      --text-on-accent: #FFFFFF;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      line-height: 1.6;
+      padding: 0 20px;
+    }
+    .container { max-width: 720px; margin: 0 auto; padding: 32px 0 64px; }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 56px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 600; font-size: 1.2rem; color: var(--text-primary); text-decoration: none; }
+    .brand img { width: 36px; height: 36px; border-radius: 10px; }
+    .lang-switch button {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      padding: 4px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 500;
+    }
+    .lang-switch button.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .hero { text-align: center; margin-bottom: 56px; }
+    .hero h1 { font-size: 2.1rem; line-height: 1.25; margin-bottom: 18px; letter-spacing: -0.02em; }
+    .hero p { font-size: 1.1rem; color: var(--text-secondary); max-width: 560px; margin: 0 auto 32px; }
+    .btn {
+      display: inline-block;
+      background-color: var(--accent);
+      color: var(--text-on-accent);
+      padding: 14px 28px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1rem;
+    }
+    .features {
+      display: grid;
+      gap: 16px;
+      margin-bottom: 48px;
+    }
+    .card {
+      background: var(--bg-surface);
+      padding: 24px;
+      border-radius: 16px;
+      border: 1px solid var(--divider);
+    }
+    .card h3 { font-size: 1.05rem; margin-bottom: 6px; color: var(--text-primary); }
+    .card p { font-size: 0.95rem; color: var(--text-secondary); }
+    .privacy-box {
+      background: var(--accent-soft);
+      padding: 20px 24px;
+      border-radius: 16px;
+      margin-bottom: 48px;
+      font-size: 0.95rem;
+    }
+    .privacy-box strong { color: var(--accent); }
+    footer {
+      border-top: 1px solid var(--divider);
+      padding-top: 28px;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      text-align: center;
+    }
+    footer .disclaimer { max-width: 600px; margin: 0 auto 16px; font-style: italic; }
+    footer a { color: var(--accent); text-decoration: none; margin: 0 8px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a href="#" class="brand">
+        <img src="icono-salvia.png" alt="Salvia">
+        <span>Salvia</span>
+      </a>
+      <div class="lang-switch" id="langSwitch">
+        <button onclick="setLang('es')" data-lang="es">ES</button>
+        <button onclick="setLang('en')" data-lang="en">EN</button>
+        <button onclick="setLang('fr')" data-lang="fr">FR</button>
+        <button onclick="setLang('de')" data-lang="de">DE</button>
+        <button onclick="setLang('pt')" data-lang="pt">PT</button>
+      </div>
+    </header>
 
+    <section class="hero">
+      <h1 id="t-hero-title"></h1>
+      <p id="t-hero-sub"></p>
+      <a href="https://play.google.com/store/apps/details?id=com.octopusstudioapps.salvia" class="btn" id="t-cta"></a>
+    </section>
+
+    <section class="features">
+      <div class="card">
+        <h3 id="t-f1-title"></h3>
+        <p id="t-f1-desc"></p>
+      </div>
+      <div class="card">
+        <h3 id="t-f2-title"></h3>
+        <p id="t-f2-desc"></p>
+      </div>
+      <div class="card">
+        <h3 id="t-f3-title"></h3>
+        <p id="t-f3-desc"></p>
+      </div>
+    </section>
+
+    <section class="privacy-box">
+      <p id="t-privacy-box"></p>
+    </section>
+
+    <footer>
+      <p class="disclaimer" id="t-disclaimer"></p>
+      <p>
+        <a href="privacidad.html" id="t-link-privacy"></a> ·
+        <a href="mailto:octopusapss@gmail.com">octopusapss@gmail.com</a>
+      </p>
+      <p style="margin-top: 12px;">© 2026 Octopus Studio Apps</p>
+    </footer>
+  </div>
+
+  <script>
+    const data = {
+      es: {
+        heroTitle: "Organiza tu día sin rachas, sin cuentas y sin la culpa de dejar cosas pendientes.",
+        heroSub: "Salvia es una app de tareas y rutinas 100 % offline para Android. Pensada para días tranquilos y para días difíciles.",
+        cta: "Próximamente en Google Play",
+        f1Title: "Captura por voz sin interrupciones",
+        f1Desc: "Piensa en voz alta. La transcripción ocurre 100 % en tu móvil (offline) y espera 4 segundos de silencio antes de cortar.",
+        f2Title: "Pantalla de bloqueo activa",
+        f2Desc: "Mira tu tarea actual y marca la siguiente subtarea en silencio sin desbloquear el móvil ni distraerte con otras apps.",
+        f3Title: "Gestión sin culpa",
+        f3Desc: "Hoy siempre entra limpio. Cuando se acumulan 5 o más tareas de otros días, un solo botón las mueve a «Otro momento».",
+        privacyBox: "<strong>Privacidad real:</strong> Tus datos se guardan cifrados solo en tu móvil. Sin cuentas, sin nube, sin anuncios y sin suscripciones. Pruébala 7 días y desbloquéala con un pago único.",
+        disclaimer: "Salvia es una herramienta de organización personal. No es un dispositivo médico ni sustituye el diagnóstico, la terapia o el tratamiento de un profesional de la salud.",
+        linkPrivacy: "Política de Privacidad"
+      },
+      en: {
+        heroTitle: "Organize your day with no streaks, no accounts, and no guilt about leaving things undone.",
+        heroSub: "Salvia is a 100% offline task and routine app for Android. Built for calm days and tough days alike.",
+        cta: "Coming soon on Google Play",
+        f1Title: "Uninterrupted voice capture",
+        f1Desc: "Think out loud. Transcription runs 100% offline on your device and waits 4 seconds of silence before stopping.",
+        f2Title: "Active lock screen",
+        f2Desc: "See your current task and check off the next step quietly without unlocking your phone or opening other apps.",
+        f3Title: "Guilt-free flow",
+        f3Desc: "Today always starts clean. When 5 or more tasks pile up from earlier days, one button moves them all to «Another time».",
+        privacyBox: "<strong>Real privacy:</strong> Your data stays encrypted on your phone only. No accounts, no cloud, no ads, and no subscriptions. Try it for 7 days and unlock with a one-time payment.",
+        disclaimer: "Salvia is a personal organization tool. It is not a medical device and does not replace diagnosis, therapy, or treatment from a healthcare professional.",
+        linkPrivacy: "Privacy Policy"
+      },
+      fr: {
+        heroTitle: "Organise ta journée sans séries, sans compte et sans culpabilité.",
+        heroSub: "Salvia est une application de tâches et routines 100 % hors ligne pour Android. Pensée pour les jours calmes comme pour les jours difficiles.",
+        cta: "Bientôt sur Google Play",
+        f1Title: "Capture vocale sans interruption",
+        f1Desc: "Pense à voix haute. La transcription est 100 % hors ligne sur ton téléphone et attend 4 secondes de silence avant de couper.",
+        f2Title: "Écran de verrouillage actif",
+        f2Desc: "Vois ta tâche en cours et valide la sous-tâche suivante en silence, sans déverrouiller ton téléphone.",
+        f3Title: "Gestion sans culpabilité",
+        f3Desc: "Aujourd’hui commence toujours léger. Dès 5 tâches en attente d’autres jours, un bouton les déplace vers « Un autre moment ».",
+        privacyBox: "<strong>Vraie confidentialité :</strong> Tes données restent chiffrées uniquement sur ton téléphone. Sans compte, sans cloud, sans publicité et sans abonnement.",
+        disclaimer: "Salvia est un outil d’organisation personnelle. Ce n’est pas un dispositif médical et il ne remplace ni le diagnostic, ni la thérapie, ni le traitement d’un professionnel de santé.",
+        linkPrivacy: "Politique de confidentialité"
+      },
+      de: {
+        heroTitle: "Organisiere deinen Tag ohne Serien, ohne Konto und ohne Schuldgefühle.",
+        heroSub: "Salvia ist eine 100 % Offline-App für Aufgaben und Routinen auf Android. Gemacht für ruhige und für schwierige Tage.",
+        cta: "Bald bei Google Play",
+        f1Title: "Spracherfassung ohne Unterbrechung",
+        f1Desc: "Denk laut nach. Die Transkription läuft 100 % offline auf deinem Gerät und wartet 4 Sekunden Stille ab.",
+        f2Title: "Aktiver Sperrbildschirm",
+        f2Desc: "Sieh deine aktuelle Aufgabe und hake den nächsten Schritt leise ab, ohne das Handy zu entsperren.",
+        f3Title: "Planen ohne Schuldgefühle",
+        f3Desc: "Heute startet immer sauber. Ab 5 offenen Aufgaben früherer Tage verschiebt ein Button alle nach «Ein andermal».",
+        privacyBox: "<strong>Echte Privatsphäre:</strong> Deine Daten bleiben verschlüsselt nur auf deinem Handy. Kein Konto, keine Cloud, keine Werbung und kein Abo.",
+        disclaimer: "Salvia ist ein Werkzeug zur persönlichen Organisation. Es ist kein Medizinprodukt und ersetzt keine Diagnose, Therapie oder Behandlung durch medizinisches Fachpersonal.",
+        linkPrivacy: "Datenschutzerklärung"
+      },
+      pt: {
+        heroTitle: "Organiza o teu dia sem sequências, sem contas e sem culpa por deixar coisas por fazer.",
+        heroSub: "Salvia é uma app de tarefas e rotinas 100 % offline para Android. Pensada para dias calmos e dias difíceis.",
+        cta: "Em breve no Google Play",
+        f1Title: "Captura por voz sem interrupções",
+        f1Desc: "Pensa em voz alta. A transcrição corre 100 % offline no teu telemóvel e espera 4 segundos de silêncio antes de cortar.",
+        f2Title: "Ecrã de bloqueio ativo",
+        f2Desc: "Vê a tua tarefa atual e marca a próxima subtarefa em silêncio sem desbloquear o telemóvel.",
+        f3Title: "Gestão sem culpa",
+        f3Desc: "Hoje começa sempre limpo. Quando se acumulam 5 ou mais tarefas de outros dias, um botão move tudo para «Outro momento».",
+        privacyBox: "<strong>Privacidade real:</strong> Os teus dados ficam encriptados apenas no teu telemóvel. Sem contas, sem nuvem, sem anúncios e sem subscrições.",
+        disclaimer: "Salvia é uma ferramenta de organização pessoal. Não é um dispositivo médico nem substitui o diagnóstico, a terapia ou o tratamento de um profissional de saúde.",
+        linkPrivacy: "Política de Privacidade"
+      }
+    };
+
+    function setLang(lang) {
+      const t = data[lang] || data.es;
+      document.documentElement.lang = lang;
+      document.getElementById('t-hero-title').textContent = t.heroTitle;
+      document.getElementById('t-hero-sub').textContent = t.heroSub;
+      document.getElementById('t-cta').textContent = t.cta;
+      document.getElementById('t-f1-title').textContent = t.f1Title;
+      document.getElementById('t-f1-desc').textContent = t.f1Desc;
+      document.getElementById('t-f2-title').textContent = t.f2Title;
+      document.getElementById('t-f2-desc').textContent = t.f2Desc;
+      document.getElementById('t-f3-title').textContent = t.f3Title;
+      document.getElementById('t-f3-desc').textContent = t.f3Desc;
+      document.getElementById('t-privacy-box').innerHTML = t.privacyBox;
+      document.getElementById('t-disclaimer').textContent = t.disclaimer;
+      document.getElementById('t-link-privacy').textContent = t.linkPrivacy;
+      document.querySelectorAll('#langSwitch button').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
+    }
+    const browserLang = (navigator.language || 'es').slice(0, 2);
+    setLang(['es','en','fr','de','pt'].includes(browserLang) ? browserLang : 'es');
+  </script>
+</body>
+</html>
