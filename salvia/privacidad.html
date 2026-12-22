@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Política de Privacidad — Salvia</title>
+  <link rel="icon" type="image/png" href="icono-salvia.png">
+  <style>
+    :root {
+      --bg-canvas: #F6F5F1;
+      --bg-surface: #ECEAE4;
+      --text-primary: #242625;
+      --text-secondary: #666B68;
+      --divider: #DFDDD6;
+      --accent: #4A7C6A;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      line-height: 1.65;
+      padding: 0 20px;
+    }
+    .container { max-width: 720px; margin: 0 auto; padding: 40px 0 64px; }
+    a { color: var(--accent); text-decoration: none; }
+    h1 { font-size: 1.8rem; margin: 16px 0 8px; }
+    h2 { font-size: 1.15rem; margin: 28px 0 8px; color: var(--accent); }
+    p, li { color: var(--text-secondary); margin-bottom: 10px; font-size: 0.96rem; }
+    ul { padding-left: 20px; margin-bottom: 12px; }
+    .box { background: var(--bg-surface); padding: 16px 20px; border-radius: 12px; border: 1px solid var(--divider); margin: 20px 0; font-size: 0.92rem; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <p><a href="index.html">← Volver a Salvia</a></p>
+    <h1>Política de Privacidad y Términos de Uso — Salvia</h1>
+    <p><strong>Última actualización:</strong> diciembre de 2026 · <strong>Responsable:</strong> Octopus Studio Apps (<code>octopusapss@gmail.com</code>) · <strong>Paquete Android:</strong> <code>com.octopusstudioapps.salvia</code></p>
+
+    <div class="box">
+      <strong>Resumen claro:</strong> Salvia funciona 100 % en local (offline-first). No tienes que crear una cuenta, no hay anuncios, no hay rastreadores ni analítica de terceros y tus datos no salen de tu dispositivo.
+    </div>
+
+    <h2>1. Datos almacenados localmente</h2>
+    <p>Todos los datos que introduces en Salvia (tareas, notas, listas, fotos comprimidas, preferencias y fechas de control local como primer arranque y última copia de seguridad) se guardan exclusivamente en tu dispositivo mediante una base de datos local cifrada (SQLite con SQLite3MultipleCiphers). La clave de cifrado se protege mediante Android Keystore.</p>
+
+    <h2>2. Reconocimiento de voz 100 % offline</h2>
+    <p>Cuando usas el micrófono, el audio se procesa de forma local en tu propio dispositivo mediante Whisper offline. El audio no se envía a Google ni a ningún servidor externo.</p>
+
+    <h2>3. Permisos de Android y su uso</h2>
+    <ul>
+      <li><strong>Micrófono (RECORD_AUDIO):</strong> Capturar tu voz para transcribir tareas y notas de forma local.</li>
+      <li><strong>Calendario (READ_CALENDAR):</strong> Leer localmente los eventos del día para mostrarlos en la pestaña Hoy.</li>
+      <li><strong>Biometría (USE_BIOMETRIC):</strong> Bloquear y desbloquear la app con tu huella o biometría del sistema.</li>
+      <li><strong>Notificaciones y alarmas (POST_NOTIFICATIONS, SCHEDULE_EXACT_ALARM, VIBRATE, WAKE_LOCK, RECEIVE_BOOT_COMPLETED, FOREGROUND_SERVICE):</strong> Mostrar recordatorios locales, reprogramar alarmas tras reiniciar el móvil y mantener el control de la tarea actual en la pantalla de bloqueo.</li>
+    </ul>
+
+    <h2>4. Terceros, analítica y publicidad</h2>
+    <p>Salvia no incluye SDKs de publicidad (como AdMob), ni analítica (como Firebase Analytics o Crashlytics), ni vende ni cede tus datos a terceros. Si en el futuro se habilita el pago único de desbloqueo, la transacción se gestionará exclusivamente a través de Google Play Billing bajo la política de privacidad de Google.</p>
+
+    <h2>5. Copias de seguridad y exportación</h2>
+    <p>Dado que tus datos no se suben a la nube, eres responsable de conservar tus copias de seguridad. Puedes exportar tus datos desde la propia app (por ejemplo, en PDF o compartiéndolos mediante el menú nativo de Android).</p>
+
+    <h2>6. Aviso de salud y términos de uso</h2>
+    <p>Salvia es una herramienta de organización personal. No es un dispositivo médico ni sustituye el diagnóstico, la terapia o el tratamiento de un profesional de la salud.</p>
+
+    <h2>7. Contacto</h2>
+    <p>Para cualquier duda sobre privacidad o funcionamiento de Salvia, puedes escribir a <a href="mailto:octopusapss@gmail.com">octopusapss@gmail.com</a>.</p>
+  </div>
+</body>
+</html>
